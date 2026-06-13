@@ -39,6 +39,8 @@ def notify(title: str, message: str):
         pass
 
 def progress_bar(elapsed: int, total: int, color: str) -> str:
+    if total == 0:
+        return f"{color}[{'░' * BAR_WIDTH}]{RESET}   0%"
     filled = int(BAR_WIDTH * elapsed / total)
     bar = "█" * filled + "░" * (BAR_WIDTH - filled)
     pct = int(100 * elapsed / total)
@@ -94,15 +96,15 @@ def main():
     print("  設定 (Enter でデフォルト値を使用):\n")
 
     try:
-        work_min  = int(input_with_default(f"  作業時間 (分) [{WORK_MIN}]: ", str(WORK_MIN)) or WORK_MIN)
-        short_min = int(input_with_default(f"  短い休憩 (分) [{SHORT_MIN}]: ", str(SHORT_MIN)) or SHORT_MIN)
-        long_min  = int(input_with_default(f"  長い休憩 (分) [{LONG_MIN}]: ", str(LONG_MIN)) or LONG_MIN)
-        total_s   = int(input_with_default(f"  セッション数 [{LONG_AFTER * 2}]: ", str(LONG_AFTER * 2)) or LONG_AFTER * 2)
+        work_min  = int(input_with_default(f"  作業時間 (分) [{WORK_MIN}]: ", str(WORK_MIN)))
+        short_min = int(input_with_default(f"  短い休憩 (分) [{SHORT_MIN}]: ", str(SHORT_MIN)))
+        long_min  = int(input_with_default(f"  長い休憩 (分) [{LONG_MIN}]: ", str(LONG_MIN)))
+        total_s   = int(input_with_default(f"  セッション数 [{LONG_AFTER * 2}]: ", str(LONG_AFTER * 2)))
     except ValueError:
         print(f"  {RED}数値を入力してください。{RESET}")
         sys.exit(1)
 
-    print(f"\n  {GREEN}スペースキーを押してスタート…{RESET}", end="", flush=True)
+    print(f"\n  {GREEN}Enter キーを押してスタート…{RESET}", end="", flush=True)
     try:
         input()
     except KeyboardInterrupt:
